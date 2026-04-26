@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang! ❤️</title>
+    <style>
+        body {
+            background-color: #fff0f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            text-align: center;
+            max-width: 350px;
+            z-index: 10;
+            border: 2px solid #ffb6c1;
+        }
+        h1 { color: #d63384; font-size: 1.8rem; margin-bottom: 10px; }
+        p { color: #666; line-height: 1.6; font-size: 1rem; }
+        .btn {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.05); background: #ff1493; }
+        .emoji { font-size: 60px; margin-bottom: 10px; display: block; }
+        #canvas { position: fixed; top: 0; left: 0; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Player Tersembunyi -->
+    <audio id="musik" loop>
+        <source src="https://pixabay.com" type="audio/mpeg">
+    </audio>
+
+    <canvas id="canvas"></canvas>
+
+    <div class="card">
+        <span class="emoji">🎁</span>
+        <h1 id="judul">Ada Sesuatu Buat Kamu...</h1>
+        <p id="pesan">Coba klik tombol di bawah ini sebentar deh.</p>
+        <button class="btn" id="btnKlik" onclick="tampilPesan()">Klik Disini Sayang ✨</button>
+    </div>
+
+    <script>
+        function tampilPesan() {
+            // Memutar musik
+            var audio = document.getElementById("musik");
+            audio.play();
+
+            document.getElementById("judul").innerText = "Happy Birthday, Sayang! 🎂❤️";
+            document.getElementById("pesan").innerHTML = "Selamat bertambah usia ya! Semoga kamu selalu bahagia, sehat, dan makin sukses. Makasih udah jadi orang yang spesial di hidup aku. <br><br><b>I love you so much!</b> 🥰";
+            document.querySelector(".emoji").innerText = "💖";
+            document.getElementById("btnKlik").style.display = "none";
+            mulaiHati();
+        }
+
+        // Efek Hati Berjatuhan
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let hearts = [];
+
+        function mulaiHati() {
+            setInterval(() => {
+                hearts.push({
+                    x: Math.random() * canvas.width,
+                    y: -20,
+                    size: Math.random() * 20 + 10,
+                    speed: Math.random() * 3 + 2,
+                    opacity: Math.random()
+                });
+            }, 200);
+            update();
+        }
+
+        function drawHeart(x, y, size, opacity) {
+            ctx.globalAlpha = opacity;
+            ctx.fillStyle = "#ff69b4";
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.bezierCurveTo(x, y - 3, x - 5, y - 15, x - 25, y - 15);
+            ctx.bezierCurveTo(x - 55, y - 15, x - 55, y + 22.5, x - 55, y + 22.5);
+            ctx.bezierCurveTo(x - 55, y + 40, x - 35, y + 62, x, y + 80);
+            ctx.bezierCurveTo(x + 35, y + 62, x + 55, y + 40, x + 55, y + 22.5);
+            ctx.bezierCurveTo(x + 55, y + 22.5, x + 55, y - 15, x + 25, y - 15);
+            ctx.bezierCurveTo(x + 10, y - 15, x, y - 3, x, y);
+            ctx.fill();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+        }
+
+        function update() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hearts.forEach((h, index) => {
+                h.y += h.speed;
+                ctx.save();
+                ctx.translate(h.x, h.y);
+                ctx.scale(h.size / 100, h.size / 100);
+                drawHeart(0, 0, h.size, h.opacity);
+                ctx.restore();
+
+                if (h.y > canvas.height + 100) hearts.splice(index, 1);
+            });
+            requestAnimationFrame(update);
+        }
+    </script>
+</body>
+</html>
